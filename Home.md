@@ -58,24 +58,27 @@ We have used two data structures to implement the LRU Cache.
 
 
 ## **Complexities**
-
+  
 **GET()**
-
-remove element from queue(Search and Delete) - O(1) + search
-add element to queue - O(1)
-get value from map - O(1)
-
+  
+remove element from queue(Search and Delete) - O(1) + search  
+add element to queue - O(1)  
+get value from map - O(1)  
+  
 **PUT()**  
+  
+poll from queue - O(1)  
+put entry in map - O(1)  
+Remove key from queue(Search and Delete) - O(1) + searchInQueue  
+add element to queue - O(1)  
+  
+When size exceeds max size  
+remove entry from map - O(1)     
+  
+Overall Time Complexity of GET
+If key not present - O(1)
+If key already present - O(1) + searchInQueue  
 
-poll from queue - O(1)
-put entry in map - O(1)
-Remove key from queue(Search and Delete) - O(1) + searchInQueue
-add element to queue - O(1)
-
-When size exceeds max size
-remove entry from map - O(1)   
-
-Overall Time Complexity of GET - O(1) + searchInQueue
-Overall Time Complexity of PUT - O(1) + searchInQueue
-
-Overall Space Complexity of cache - O(n)
+Overall Time Complexity of PUT - O(1) + searchInQueue  
+  
+Overall Space Complexity of cache - O(n)  
