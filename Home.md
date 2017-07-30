@@ -6,10 +6,16 @@ Welcome to the lru-cache wiki!
   
 LRU cache is cache replacement strategy by which the least recently used items are discarded first  
   
+## **Disk Backed ?**  
+  
+There are two levels of Cache  
+1. Memory - fast but less amount of space w.r.t Disk  
+2. Disk - Less Fast than memory but more amount of space w.r.t Memory  
+  
 ## **Data Structures Used**  
   
-1. **ConcurrentHashMap**:  
-Thread safe Hash Map  
+1. **HashMap**:  
+Hash Map  
   
 2. **ConcurrentLinkedQueue**:   
 Unbounded Thread safe queue  
@@ -37,6 +43,7 @@ We have used two data structures to implement the LRU Cache.
 * If yes then   
    * Remove the Element from the head of the queue  
    * Remove the Entry for that key from Map as well  
+   * Add Entry to Disk Cache
   Do this until the size of the map is under max size  
   
 * Now check if the key was already present in the map  
@@ -49,11 +56,15 @@ We have used two data structures to implement the LRU Cache.
 2. **GET()** - Access a page from Cache  
   
 * Check first if key is present in queue  
-    * If not then throw Custom Exception  
-  
-* If key found then  
-    * Remove key from queue and add it to the tail  
-    * Return the corresponding Page for the key from Map  
+    * If not then   
+    * Search in disk cache  
+        * If not found return null        
+        * If found then return value also add to the map in memory  
+        * Add key to the tail of queue
+   
+    * If key found in queue then  
+       * Remove key from queue and add it to the tail  
+       * Return the corresponding Page for the key from Map  
   
   
 
@@ -64,6 +75,7 @@ We have used two data structures to implement the LRU Cache.
 remove element from queue(Search and Delete) - O(1) + search  
 add element to queue - O(1)  
 get value from map - O(1)  
+get from disk - O(1)
   
 **PUT()**  
   
@@ -71,9 +83,11 @@ poll from queue - O(1)
 put entry in map - O(1)  
 Remove key from queue(Search and Delete) - O(1) + searchInQueue  
 add element to queue - O(1)  
+Put entry to disk - O(1)  
   
 When size exceeds max size  
-remove entry from map - O(1)     
+remove entry from map - O(1)
+add entry to disk - O(1)     
   
   
 Overall Time Complexity of GET - O(1) + searchInQueue  
