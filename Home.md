@@ -21,7 +21,7 @@ Hash Map
 Unbounded Thread safe queue  
 This queue orders elements in FIFO (First-in-first-out) manner
 
-3. **LinkedBlockingQueue**:
+3. **LinkedBlockingQueue**:  
 Producer Consumer mechanism Queue
   
 ## **Thread Safety**  
@@ -103,7 +103,7 @@ If key already present - O(1)
   
 **SPACE**  
   
-Memory: Queue + HashMap + BlockingQueue - O(n)
+Memory: Queue + HashMap + BlockingQueue - O(n)  
 Disk: O(n)
 
 Overall Space Complexity of cache - O(n)  
